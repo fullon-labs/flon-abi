@@ -15,7 +15,7 @@ extern const char* const state_history_plugin_abi;
 
 inline const bool generate_corpus = false;
 
-const char tokenHexAbi[] = "0e656f73696f3a3a6162692f312e30010c6163636f756e745f6e616d65046e61"
+const char tokenHexAbi[] = "0d666c6f6e3a3a6162692f312e30010c6163636f756e745f6e616d65046e61"
                            "6d6505087472616e7366657200040466726f6d0c6163636f756e745f6e616d65"
                            "02746f0c6163636f756e745f6e616d65087175616e7469747905617373657404"
                            "6d656d6f06737472696e67066372656174650002066973737565720c6163636f"
@@ -30,7 +30,7 @@ const char tokenHexAbi[] = "0e656f73696f3a3a6162692f312e30010c6163636f756e745f6e
                            "6f756e740000000000904dc603693634010863757272656e6379010675696e74"
                            "36340e63757272656e63795f7374617473000000";
 
-const char testHexAbi[] = "0E656F73696F3A3A6162692F312E310004027331000102783104696E74380273"
+const char testHexAbi[] = "0D666C6F6E3A3A6162692F312E310004027331000102783104696E74380273"
                           "32000202793105696E74382402793205696E7438240273330003027A3105696E"
                           "743824027A3203763124027A3303733224027334000202613106696E74383F24"
                           "02623107696E74385B5D240000000000010276310304696E7438027331027332";
@@ -988,7 +988,7 @@ void check_types() {
         R"({"signatures":["SIG_K1_K5PGhrkUBkThs8zdTD9mGUJZvxL4eU46UjfYJSEdZ9PXS2Cgv5jAk57yTx4xnrdSocQm6DDvTaEJZi5WLBsoZC4XYNS8b3"],"compression":0,"packed_context_free_data":"","packed_trx":{"expiration":"2009-02-13T23:31:31.000","ref_block_num":1234,"ref_block_prefix":5678,"max_net_usage_words":0,"max_cpu_usage_ms":0,"delay_sec":0,"context_free_actions":[],"actions":[{"account":"eosio.token","name":"transfer","authorization":[{"actor":"useraaaaaaaa","permission":"active"}],"data":"608C31C6187315D6708C31C6187315D60100000000000000045359530000000000"}],"transaction_extensions":[]}})");
     check_type(
         context, 2, "transaction_trace",
-        R"(["transaction_trace_v0",{"id":"3098EA9476266BFA957C13FA73C26806D78753099CE8DEF2A650971F07595A69","status":0,"cpu_usage_us":2000,"net_usage_words":25,"elapsed":"194","res_usage":["transaction_res_usage_v0",{"payer":"res.payer","net_usage":200,"net_gas":1000000,"cpu_usage":2000,"cpu_gas":1000000}],"scheduled":false,"action_traces":[["action_trace_v1",{"action_ordinal":1,"creator_action_ordinal":0,"receipt":["action_receipt_v0",{"receiver":"eosio","act_digest":"F2FDEEFF77EFC899EED23EE05F9469357A096DC3083D493571CF68A422C69EFE","global_sequence":"11","recv_sequence":"11","auth_sequence":[{"account":"eosio","sequence":"11"}],"code_sequence":2,"abi_sequence":0}],"receiver":"eosio","act":{"account":"eosio","name":"newaccount","authorization":[{"actor":"eosio","permission":"active"}],"data":"0000000000EA305500409406A888CCA501000000010002C0DED2BC1F1305FB0FAAC5E6C03EE3A1924234985427B6167CA569D13DF435CF0100000001000000010002C0DED2BC1F1305FB0FAAC5E6C03EE3A1924234985427B6167CA569D13DF435CF01000000"},"context_free":false,"elapsed":"83","console":"","account_ram_deltas":[{"account":"oracle.aml","delta":"2724"}],"except":null,"error_code":null,"return_value":""}]],"trx_ram_delta":null,"except":null,"error_code":null,"failed_dtrx_trace":null,"partial":null}])");
+        R"(["transaction_trace_v0",{"id":"3098EA9476266BFA957C13FA73C26806D78753099CE8DEF2A650971F07595A69","status":0,"cpu_usage_us":2000,"net_usage_words":25,"elapsed":"194","res_usage":["transaction_res_usage_v0",{"payer":"res.payer","net_usage":"200","net_gas":"1000000","cpu_usage":"2000","cpu_gas":"1000000"}],"scheduled":false,"action_traces":[["action_trace_v1",{"action_ordinal":1,"creator_action_ordinal":0,"receipt":["action_receipt_v0",{"receiver":"eosio","act_digest":"F2FDEEFF77EFC899EED23EE05F9469357A096DC3083D493571CF68A422C69EFE","global_sequence":"11","recv_sequence":"11","auth_sequence":[{"account":"eosio","sequence":"11"}],"code_sequence":2,"abi_sequence":0}],"receiver":"eosio","act":{"account":"eosio","name":"newaccount","authorization":[{"actor":"eosio","permission":"active"}],"data":"0000000000EA305500409406A888CCA501000000010002C0DED2BC1F1305FB0FAAC5E6C03EE3A1924234985427B6167CA569D13DF435CF0100000001000000010002C0DED2BC1F1305FB0FAAC5E6C03EE3A1924234985427B6167CA569D13DF435CF01000000"},"context_free":false,"elapsed":"83","console":"","account_ram_deltas":[{"account":"oracle.aml","delta":"2724"}],"except":null,"error_code":null,"return_value":""}]],"trx_ram_delta":null,"gas_traces":[],"except":null,"error_code":null,"failed_dtrx_trace":null,"partial":null}])");
 
     check_error(context, "recursion limit reached", [&] {
         return abieos_json_to_bin_reorderable(

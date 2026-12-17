@@ -1,7 +1,7 @@
 # copyright defined in abieos/LICENSE.txt
 
 cmake_minimum_required (VERSION 3.8...3.31)
-project(library_abi VERSION 0.1 LANGUAGES CXX C)
+project(library_abi VERSION 0.1.1 LANGUAGES CXX C)
 
 set(default_build_type "Release")
 
